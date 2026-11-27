@@ -31,6 +31,7 @@ The objective of this phase is to establish a reproducible, leakage-free NLP pip
 ├── 04_baseline_model.ipynb       # TF-IDF + SVC baseline & preprocessing ablation analysis
 ├── 05_tune_baseline.ipynb        # Bayesian hyperparameter optimization for TF-IDF + SVM
 ├── 06_lstm_model.ipynb           # PyTorch LSTM/BiLSTM ablation, threshold tuning & Optuna optimization
+├── download_models.py            # Pulls trained model artifacts from Hugging Face Hub
 ├── Resource/
 │   └── colloquial-indonesian-lexicon.csv  # Informal Indonesian dictionary for slang normalization
 ├── Result/
@@ -39,15 +40,17 @@ The objective of this phase is to establish a reproducible, leakage-free NLP pip
 │   ├── ulasan_ikd_preprocessed.csv        # Preprocessed dataset with ablation text columns
 │   ├── learning_curve_*.png               # Training & validation convergence plots
 │   ├── optuna/
-│   │   ├── svm_tuning.sqlite3             # Optuna study database for Linear SVM (synced via HF)
-│   │   └── lstm_tuning.sqlite3            # Optuna study database for LSTM/BiLSTM (synced via HF)
+│   │   └── lstm_tuning.sqlite3            # Synced Optuna study database for LSTM/BiLSTM
 │   └── models/
 │       ├── lstm_vocab.json                # Training-only vocabulary (5,279 tokens) & max_len (38)
 │       ├── best_lstm_summary.json         # Best model metadata, validation metrics & test benchmark
 │       └── best_*.pt                      # Saved PyTorch model checkpoints (ignored in Git)
+├── svm_tuning.sqlite3            # Optuna study database for Linear SVM
+├── lstm_tuning.sqlite3           # Local Optuna study database for LSTM/BiLSTM
 ├── pyproject.toml                # uv project configuration (with PyTorch CUDA 12.8 index)
 ├── uv.lock                       # Locked dependency tree for deterministic reproducibility
 ├── .env.example                  # Environment variable template for Hugging Face Hub
+├── .gitignore                    # Git ignore rules for datasets, checkpoints, and local secrets
 └── .python-version               # Pinned Python version (3.12)
 ```
 
@@ -135,16 +138,15 @@ HF_TOKEN=""
 
 ---
 
-## 🚀 Model Inference
-
-Because `.pt` model checkpoints are excluded from Git tracking, ensure the trained artifacts (`best_*.pt`, `lstm_vocab.json`, and `best_lstm_summary.json`) are placed inside `Result/models/`—or allow `inference.py` to fetch them automatically from Hugging Face Hub (`vel740/ikd-app-reviews-id`).
-
-### Single Review Prediction (CLI)
-```bash
-uv run python inference.py --text "aplikasinya sering force close pas mau scan ktp, tolong diperbaiki"
-```
-
 ---
+
+## 📦 Downloading Pretrained Artifacts (Hugging Face)
+
+Because large `.pt` model checkpoints are excluded from Git tracking, you can pull the trained model weights (`best_*.pt`), vocabulary (`lstm_vocab.json`), and evaluation summary (`best_lstm_summary.json`) directly from Hugging Face Hub (`vel740/ikd-app-reviews-id`) into `Result/models/`:
+
+```bash
+uv run python download_models.py
+```
 
 
 ## 🚀 Running the Notebooks
