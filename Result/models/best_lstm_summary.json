@@ -1,0 +1,65 @@
+{
+  "selection_criterion": "best_val_f1",
+  "max_len": 38,
+  "vocab_path": "./Result/models/lstm_vocab.json",
+  "best_model": {
+    "exp_name": "5_Tuned_UniLSTM_Optuna_v3",
+    "ckpt_path": "./Result/models/best_5_Tuned_UniLSTM_Optuna_v3.pt",
+    "threshold": 0.51,
+    "best_val_f1": 0.9255,
+    "config": {
+      "vocab_size": 5279,
+      "embed_dim": 256,
+      "hidden_dim": 192,
+      "num_layers": 2,
+      "bidirectional": false,
+      "dropout": 0.36838315927084886,
+      "use_pos_weight": false,
+      "tune_threshold": true,
+      "lr": 0.0012951732117534559,
+      "weight_decay": 9.718319944817387e-05
+    }
+  },
+  "all_test_results": [
+    {
+      "Model": "1_UniLSTM_Pooling",
+      "Val Threshold": 0.5,
+      "Val Macro F1": 0.9225,
+      "Test Macro F1": 0.9273,
+      "Test Micro F1": 0.9304,
+      "Test Accuracy": 0.9304
+    },
+    {
+      "Model": "2_BiLSTM_Pooling",
+      "Val Threshold": 0.5,
+      "Val Macro F1": 0.9208,
+      "Test Macro F1": 0.931,
+      "Test Micro F1": 0.934,
+      "Test Accuracy": 0.934
+    },
+    {
+      "Model": "3_BiLSTM_TunedTh",
+      "Val Threshold": 0.485,
+      "Val Macro F1": 0.9218,
+      "Test Macro F1": 0.9308,
+      "Test Micro F1": 0.9337,
+      "Test Accuracy": 0.9337
+    },
+    {
+      "Model": "4_BiLSTM_PosWeight_TunedTh",
+      "Val Threshold": 0.51,
+      "Val Macro F1": 0.919,
+      "Test Macro F1": 0.9281,
+      "Test Micro F1": 0.9311,
+      "Test Accuracy": 0.9311
+    },
+    {
+      "Model": "5_Tuned_UniLSTM_Optuna_v3",
+      "Val Threshold": 0.51,
+      "Val Macro F1": 0.9255,
+      "Test Macro F1": 0.9279,
+      "Test Micro F1": 0.9311,
+      "Test Accuracy": 0.9311
+    }
+  ]
+}
