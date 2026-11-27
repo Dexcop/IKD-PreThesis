@@ -5,6 +5,8 @@ requires-python = ">=3.11"
 dependencies = [
     "emoji>=2.16.0",
     "google-play-scraper>=1.2.7",
+    "huggingface-hub>=2.4.0",
+    "matplotlib>=3.11.2",
     "numpy>=2.4.6",
     "optuna>=5.0.0",
     "pandas>=3.1.1",
@@ -12,9 +14,18 @@ dependencies = [
     "python-dotenv>=1.2.4",
     "scikit-learn>=1.9.1",
     "supabase>=2.34.0",
+    "torch>=2.11.0",
 ]
 
 [dependency-groups]
 dev = [
     "ipykernel>=7.4.0",
 ]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
