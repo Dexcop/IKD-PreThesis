@@ -1,0 +1,12 @@
+[
+  {
+    "comparison": "Tuned Linear SVM vs Optuna-Tuned UniLSTM",
+    "both_correct": 6403,
+    "model_a_only_correct": 115,
+    "model_b_only_correct": 97,
+    "both_wrong": 366,
+    "statistic": 1.3632,
+    "p_value": 0.243,
+    "significant_at_0_05": false
+  }
+]
