@@ -3,6 +3,7 @@ name = "ikd-prethesis"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
+    "bertopic>=0.17.4",
     "emoji>=2.16.0",
     "google-play-scraper>=1.2.7",
     "huggingface-hub>=2.4.0",
@@ -13,6 +14,10 @@ dependencies = [
     "pysastrawi>=1.2.1",
     "python-dotenv>=1.2.4",
     "scikit-learn>=1.9.1",
+    "scipy>=1.17.1",
+    "seaborn>=0.13.2",
+    "sentence-transformers>=6.3.0",
+    "statsmodels>=0.15.0",
     "supabase>=2.34.0",
     "torch>=2.11.0",
 ]
