@@ -1,0 +1,22 @@
+topic_name,Negative,Positive,Total,Negative (%),Positive (%)
+"T0: Gagal Login, Reset Password & PIN",4156,157,4313,96.36,3.64
+T1: Aktivasi & Scan QR Dukcapil,2691,70,2761,97.46,2.54
+T2: Gagal Verifikasi Wajah / Kamera,1536,38,1574,97.59,2.41
+T4: Dokumen KTP/KK Gagal Dibuka & Loading Lama,1104,74,1178,93.72,6.28
+T6: Kritik Kualitas Aplikasi Pemerintah & Anggaran,1083,11,1094,98.99,1.01
+T7: Gangguan Koneksi & Error Jaringan/Server,1071,15,1086,98.62,1.38
+T8: Apresiasi Manfaat Aplikasi bagi Masyarakat,82,902,984,8.33,91.67
+T10: Kompatibilitas Perangkat Android,586,37,623,94.06,5.94
+T11: Apresiasi Pelayanan Petugas Dukcapil,39,569,608,6.41,93.59
+T12: Kemudahan & Kepraktisan Penggunaan,30,495,525,5.71,94.29
+15_digital bagus_lupa bawa_membawa ktp_membantu lupa,50,440,490,10.2,89.8
+16_buka dibuka_dibuka buka_loading buka_kebuka buka,460,18,478,96.23,3.77
+18_dukcapil prima_bermanfaat bermanfaat_keren bermanfaat_bermanfaat dukcapil,1,432,433,0.23,99.77
+19_online dukcapil_daftar online_dukcapil online_online kantor,424,3,427,99.3,0.7
+20_wifi_pakai wifi_buka pakai_seluler,379,2,381,99.48,0.52
+21_masyarakat indonesia_jakarta_birokrasi_dukcapil prima,235,141,376,62.5,37.5
+22_download buka_download ktp_download kakak_download file,344,27,371,92.72,7.28
+23_membantu data_kependudukan bagus_mempermudah data_pengurusan dokumen,47,300,347,13.54,86.46
+29_kartu keluarga_akte kelahiran_data keluarga_akta lahir,182,65,247,73.68,26.32
+30_kependudukan digital_digital id_ditjen_ditjen dukcapil,20,221,241,8.3,91.7
+31_verifikasi email_no hp_email no_email verifikasi,220,10,230,95.65,4.35
