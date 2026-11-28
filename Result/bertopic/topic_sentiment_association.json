@@ -1,0 +1,9 @@
+{
+  "aspect_reviews_evaluated": 18767,
+  "num_aspect_topics_evaluated": 21,
+  "excluded_non_aspect_reviews": 7402,
+  "chi_square_statistic": 13876.8489,
+  "degrees_of_freedom": 20,
+  "p_value": 0.0,
+  "cramers_v": 0.8599
+}
