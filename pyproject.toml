@@ -25,6 +25,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "ipykernel>=7.4.0",
+    "nbformat>=4.2.0",
 ]
 
 [[tool.uv.index]]
