@@ -55,3 +55,6 @@ skills
 *.sqlite3
 *.db
 *.joblib
+
+
+Result/bertopic/ulasan_ikd_topics_and_sentiment.csv
