@@ -49,8 +49,9 @@ htmlcov/
 # Misc
 skills
 
-# Model PyTorch & Optuna study database
+# Model & Optuna study database
 *.pt
 *.pth
 *.sqlite3
 *.db
+*.joblib
