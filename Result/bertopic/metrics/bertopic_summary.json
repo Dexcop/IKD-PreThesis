@@ -1,0 +1,11 @@
+{
+  "total_reviews": 34902,
+  "non_outlier_reviews": 33652,
+  "outlier_before_reduction": 8733,
+  "outlier_before_pct": 25.02,
+  "outlier_after_reduction": 1250,
+  "outlier_after_pct": 3.58,
+  "valid_topics_count": 30,
+  "dominant_negative_topics_count": 18,
+  "dominant_negative_reviews_total": 19153
+}

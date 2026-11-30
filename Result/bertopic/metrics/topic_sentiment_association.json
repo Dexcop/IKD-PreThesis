@@ -1,0 +1,15 @@
+{
+  "all_valid_topics": {
+    "total_reviews": 34902,
+    "valid_reviews": 33652,
+    "valid_topics": 30,
+    "outlier_before_count": 8733,
+    "outlier_before_pct": 25.02,
+    "outlier_after_count": 1250,
+    "outlier_after_pct": 3.58,
+    "chi2": 25358.3891,
+    "dof": 29,
+    "p_value": 0.0,
+    "cramers_v": 0.8681
+  }
+}

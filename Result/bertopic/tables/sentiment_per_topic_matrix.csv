@@ -1,0 +1,31 @@
+topic_name,Negative,Positive,Total,Negative (%),Positive (%),Dominant_Polarity
+"T0: Password, Lupa Sandi, Susah Login",5010,131,5141,97.45,2.55,Dominan Negatif
+"T5: Susah Masuknya, Dibuka Susah, Sulit Buka",1666,142,1808,92.15,7.85,Dominan Negatif
+"T4: Foto Selfie, Screenshot, Ktp Foto",1562,38,1600,97.62,2.38,Dominan Negatif
+"T9: Buatan Pemerintah, Sekelas Pemerintah, Program Pemerintah",1506,21,1527,98.62,1.38,Dominan Negatif
+"T7: Dokumen Buka, Membuka Dokumen, Dokumen Dibuka",1445,121,1566,92.27,7.73,Dominan Negatif
+"T6: Butuh Barcode, Barcode Pakai, Barcode Scan",1431,37,1468,97.48,2.52,Dominan Negatif
+"T8: Scan Kode, Scan Ktp, Scan Barkot",1113,31,1144,97.29,2.71,Dominan Negatif
+"T11: Buruk Buka, Susah Loading, Dibuka Susah",1045,23,1068,97.85,2.15,Dominan Negatif
+"T3: Sip, Ecek, Ngelag",851,2068,2919,29.15,70.85,Dominan Positif
+"T17: Kantor Online, Online Ujungnya, Gunanya Online",786,20,806,97.52,2.48,Dominan Negatif
+"T12: Samsung, Device, Hpnya",608,39,647,93.97,6.03,Dominan Negatif
+"T14: Pin Salah, Pin Akun, Pinnya",539,35,574,93.9,6.1,Dominan Negatif
+"T23: Appsnya, Aplikasine, Bin",526,88,614,85.67,14.33,Dominan Negatif
+"T20: Download Dibuka, Download Buka, Download Biar",501,35,536,93.47,6.53,Dominan Negatif
+"T18: Pakai Wifi, Kesalahan Jaringan, Koneksi Internet",380,2,382,99.48,0.52,Dominan Negatif
+"T27: Susah Daftarnya, Ribet Daftarnya, Sulit Daftar",299,10,309,96.76,3.24,Dominan Negatif
+"T25: Email Verifikasi, Cek Email, Pakai Email",269,12,281,95.73,4.27,Dominan Negatif
+"T1: Bermanfaat Masyarakat, Memudahkan Pengguna, Inovatif",267,2098,2365,11.29,88.71,Dominan Positif
+"T29: Daftar Offline, Offline Kocak, Offline Online",246,6,252,97.62,2.38,Dominan Negatif
+"T19: Masyarakat Indonesia, Membantu Masyarakat, Berguna Bikin",242,141,383,63.19,36.81,Campuran
+"T24: Kartu Keluarga, Cetak Kartu, Data Keluarga",221,76,297,74.41,25.59,Dominan Negatif
+"T28: Prima, Astaga, Jos",88,429,517,17.02,82.98,Dominan Positif
+"T13: Mempermudah Pelayanan, Membantu Pelayanan, Pelayananya",43,585,628,6.85,93.15,Dominan Positif
+"T2: Bagus Berguna, Bermanfaat Bagus, Lumayan Bagus",37,2981,3018,1.23,98.77,Dominan Positif
+"T15: Cepat Mudah, Bikin Mudah, Cepat Pakai",33,534,567,5.82,94.18,Dominan Positif
+"T16: Bermanfaat Bagus, Keren Semoga, Semoga Lancar",25,671,696,3.59,96.41,Dominan Positif
+"T10: Oke Mantap, Setuju, Oke Bagus",15,1394,1409,1.06,98.94,Dominan Positif
+"T26: Terimakasih Semoga, Terimakasih Bagus, Terima Semoga",6,400,406,1.48,98.52,Dominan Positif
+"T22: Membantu Bagus, Bermanfaat Membantu, Alhamdulillah Membantu",5,340,345,1.45,98.55,Dominan Positif
+"T21: Berguna Membantu, Perbaiki Membantu",1,378,379,0.26,99.74,Dominan Positif
