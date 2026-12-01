@@ -2,7 +2,10 @@
 
 This repository contains the pre-thesis research on sentiment analysis for the **Identitas Kependudukan Digital (IKD)** mobile application ([`gov.dukcapil.mobile_id`](https://play.google.com/store/apps/details?id=gov.dukcapil.mobile_id)) on Google Play Store.
 
-The objective of this phase is to establish a reproducible, leakage-free NLP pipeline, evaluate preprocessing ablation techniques on informal Indonesian text, and benchmark classical machine learning (**TF-IDF + Linear SVM**) against deep learning sequence models (**Unidirectional LSTM & BiLSTM** with Global Pooling) optimized via Bayesian hyperparameter tuning (**Optuna**).
+The objective of this repository is to establish a reproducible, leakage-free NLP pipeline that:
+1. Evaluates preprocessing ablation techniques on informal Indonesian text.
+2. Benchmarks classical machine learning (**TF-IDF + Linear/RBF SVM**) against deep learning sequence models (**Unidirectional LSTM & BiLSTM** with Global Pooling) optimized via Bayesian hyperparameter tuning (**Optuna**).
+3. Performs statistical model comparison (**McNemar's Test**), generates **100% out-of-sample sentiment predictions**, and maps user complaints onto latent functional themes using **BERTopic** and **Ward Hierarchical Clustering**.
 
 ---
 
@@ -14,10 +17,13 @@ The objective of this phase is to establish a reproducible, leakage-free NLP pip
   * `0`: Negative (Ratings 1–2)
   * `1`: Positive (Ratings 4–5)
   * *(Ambiguous neutral reviews with rating 3 are excluded)*
-* **Data Splitting Strategy:** Stratified `64%` Train (`22,336`) / `16%` Validation (`5,585`) / `20%` Blind Test (`6,981`)
-* **Models Evaluated:**
+* **Data Splitting Strategy:**
+  * **Blind Test Set (Locked):** Stratified `20%` (`6,981` reviews, `random_state=42`) shared across all models
+  * **Development Partition (`80%` / `27,921` reviews):** `5-Fold Stratified CV` for SVM tuning and OOF inference; Stratified `64%` Train (`22,336`) / `16%` Validation (`5,585`) for PyTorch LSTM
+* **Models & Analytical Frameworks:**
   * **Classical Baseline:** TF-IDF Vectorizer + Support Vector Machine (`LinearSVC` / `SVC`)
-  * **Deep Learning:** PyTorch `SentimentLSTM` (Embedding + LSTM/BiLSTM + Masked Mean & Max Pooling)
+  * **Deep Learning:** PyTorch `SentimentLSTM` (Embedding + SpatialDropout1D + LSTM/BiLSTM + Masked Mean & Max Pooling)
+  * **Topic Modeling & Association:** BERTopic (`paraphrase-multilingual-MiniLM-L12-v2` + UMAP + HDBSCAN + c-TF-IDF), Chi-Square ($\chi^2$) / Cramér's $V$, and Ward Hierarchical Clustering
 * **Optimization & Artifact Storage:** Optuna (TPE Sampler + MedianPruner with SQLite backends) synced with **Hugging Face Hub** (`vel740/ikd-app-reviews-id`)
 
 ---
@@ -29,23 +35,37 @@ The objective of this phase is to establish a reproducible, leakage-free NLP pip
 ├── 02_data_cleaning.ipynb        # Cleans noise, filters rating 3, and assigns binary labels
 ├── 03_data_preprocessing.ipynb   # Slang normalization, cleaning, and stopword ablation variants
 ├── 04_baseline_model.ipynb       # TF-IDF + SVC baseline & preprocessing ablation analysis
-├── 05_tune_baseline.ipynb        # Bayesian hyperparameter optimization for TF-IDF + SVM
+├── 05_tune_baseline.ipynb        # Bayesian hyperparameter optimization for TF-IDF + SVM (Linear & RBF)
 ├── 06_lstm_model.ipynb           # PyTorch LSTM/BiLSTM ablation, threshold tuning & Optuna optimization
+├── 07_model_comparison.ipynb     # Head-to-head benchmark, McNemar's test & 100% OOF sentiment generation
+├── 08_bertopic_analysis.ipynb    # BERTopic clustering, topic-sentiment cross-tabulation & Ward dendrogram
 ├── download_models.py            # Pulls trained model artifacts from Hugging Face Hub
 ├── Resource/
 │   └── colloquial-indonesian-lexicon.csv  # Informal Indonesian dictionary for slang normalization
 ├── Result/
 │   ├── review_ikd_raw.csv                 # Raw scraped reviews (ignored in Git; synced via Cloud)
 │   ├── ulasan_ikd_clean.csv               # Filtered & binary-labeled reviews
-│   ├── ulasan_ikd_preprocessed.csv        # Preprocessed dataset with ablation text columns
+│   ├── ulasan_ikd_preprocessed.csv        # Preprocessed dataset with ablation text columns (34,902 rows)
+│   ├── ulasan_ikd_oof_sentiment.csv       # Full 34,902 dataset with 100% out-of-sample sentiment labels
 │   ├── learning_curve_*.png               # Training & validation convergence plots
 │   ├── optuna/
 │   │   └── lstm_tuning.sqlite3            # Synced Optuna study database for LSTM/BiLSTM
-│   └── models/
-│       ├── lstm_vocab.json                # Training-only vocabulary (5,279 tokens) & max_len (38)
-│       ├── best_lstm_summary.json         # Best model metadata, validation metrics & test benchmark
-│       └── best_*.pt                      # Saved PyTorch model checkpoints (ignored in Git)
-├── svm_tuning.sqlite3            # Optuna study database for Linear SVM
+│   ├── models/
+│   │   ├── best_tuned_svm.joblib          # Final Tuned Linear SVM pipeline artifact
+│   │   ├── best_svm_summary.json          # Best SVM hyperparameters, CV score & blind test metrics
+│   │   ├── lstm_vocab.json                # Training-only vocabulary (5,279 tokens) & max_len (38)
+│   │   ├── best_lstm_summary.json         # Best LSTM metadata, validation metrics & test benchmark
+│   │   └── best_*.pt                      # Saved PyTorch model checkpoints (ignored in Git)
+│   ├── comparison/
+│   │   ├── model_comparison_summary.csv   # Blind test benchmark table (SVM vs. Optuna UniLSTM)
+│   │   └── mcnemar_test_results.json      # Contingency counts & p-value from McNemar's significance test
+│   └── bertopic/
+│       ├── doc_embeddings_minilm.npy      # Cached sentence embeddings (ignored in Git)
+│       ├── figures/                       # Topic distribution, stacked sentiment & Ward dendrogram plots
+│       ├── metrics/                       # bertopic_summary.json & topic_sentiment_association.json
+│       ├── samples/                       # representative_negative_reviews_by_topic.csv
+│       └── tables/                        # bertopic_topics_info.csv & sentiment_per_topic_matrix.csv
+├── svm_tuning.sqlite3            # Optuna study database for Linear & RBF SVM
 ├── lstm_tuning.sqlite3           # Local Optuna study database for LSTM/BiLSTM
 ├── pyproject.toml                # uv project configuration (with PyTorch CUDA 12.8 index)
 ├── uv.lock                       # Locked dependency tree for deterministic reproducibility
@@ -59,7 +79,7 @@ The objective of this phase is to establish a reproducible, leakage-free NLP pip
 ## 🔬 Pipeline & Experimental Flow
 
 1. **`01_data_gathering.ipynb` (Data Collection):**
-   * Scrapes complete user reviews using `google-play-scraper`.
+   * Scrapes complete user reviews using `google-play-scraper`(bounded to January 7, 2026).
    * Persists raw data locally to Result/review_ikd_raw.csv and syncs to cloud storage.
 
 2. **`02_data_cleaning.ipynb` (Data Cleaning & Labeling):**
@@ -96,6 +116,15 @@ The objective of this phase is to establish a reproducible, leakage-free NLP pip
      - **BiLSTM + Class Weight & Threshold Tuning:** Macro F1 = `0.9281` | Accuracy = `93.11%` *(Threshold = `0.510`)*
      - **Optuna-Tuned UniLSTM (Selected via Val F1 `0.9255`):** Macro F1 = `0.9279` | Accuracy = `93.11%` *(Threshold = `0.510`)*
      - **Key Takeaway:** `BiLSTM + Dual Pooling` (`0.9310` Macro F1) marginally outperforms `Tuned Linear SVM` (`0.9306` Macro F1) by `+0.0004`, whereas the larger Optuna-selected model (`0.9279`) overfits slightly on short reviews (`P95 = 38` tokens) trained without pretrained embeddings.
+
+7. **`07_model_comparison.ipynb` (Comparative Evaluation & Out-of-Sample Sentiment Generation):**
+   - Performs head-to-head benchmarking on the `6,981` Blind Test Set between **Tuned Linear SVM (`0.9306` Macro F1, `0.0209` ms/review) and Optuna-Tuned UniLSTM (`0.9279` Macro F1, `0.0358` ms/review)**, exporting `Result/comparison/model_comparison_summary.csv`.
+   - Executes **McNemar's Test** ($\chi^2 = 1.3632$, $p = 0.2430 > 0.05$), confirming statistical parity and justifying Tuned Linear SVM for fast, deterministic corpus-wide inference (`Result/comparison/mcnemar_test_results.json`).
+   - Generates **100% out-of-sample sentiment predictions** across all `34,902` reviews (`5-Fold OOF` on `train_val_80` + blind test predictions on `blind_test_20`; overall OOF Macro F1 = `0.9285`, Accuracy = `93.18%`), saved to `Result/ulasan_ikd_oof_sentiment.csv`.
+
+8. **`08_bertopic_analysis.ipynb` (Neural Topic Modeling & Topic–Sentiment Association):**
+   - Encodes `34,902` reviews using `paraphrase-multilingual-MiniLM-L12-v2`, reduces dimensionality with UMAP, and clusters via HDBSCAN (`min_cluster_size=180`) with c-TF-IDF outlier reassignment—discovering 30 coherent topics across `33,652` non-outlier reviews (`3.58%` residual outliers).
+   - Cross-tabulates topics against out-of-sample sentiment predictions ($\chi^2 = 25,358.39$, $df = 29$, $p < 0.001$, Cramér's $V = 0.8681$) and groups complaint clusters via Ward Hierarchical Clustering into actionable backend engineering priorities (`Result/bertopic/`).
 ---
 
 ## 🛠️ Environment Setup & Getting Started
