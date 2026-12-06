@@ -57,6 +57,7 @@ skills
 *.joblib
 
 
+# Result
 Result/bertopic/ulasan_ikd_topics_and_sentiment.csv
 Result/bertopic/bertopic_hierarchy.html
 Result/bertopic/doc_embeddings_minilm.npy
