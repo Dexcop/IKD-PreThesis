@@ -57,8 +57,10 @@ The objective of this repository is to establish a reproducible, leakage-free NL
 │   │   ├── best_lstm_summary.json         # Best LSTM metadata, validation metrics & test benchmark
 │   │   └── best_*.pt                      # Saved PyTorch model checkpoints (ignored in Git)
 │   ├── comparison/
-│   │   ├── model_comparison_summary.csv   # Blind test benchmark table (SVM vs. Optuna UniLSTM)
-│   │   └── mcnemar_test_results.json      # Contingency counts & p-value from McNemar's significance test
+|   │   ├── model_comparison_summary.csv         # Blind test benchmark table (SVM vs. Optuna UniLSTM)
+|   │   ├── mcnemar_test_results.json            # Contingency counts & p-value from McNemar's significance test
+|   │   ├── error_analysis_all_disagreements.csv # All 578 blind-test disagreement/error rows across McNemar quadrants
+|   │   └── error_analysis_sample_90.csv         # Stratified 90-review sample (30/bucket) for manual error categorization
 │   └── bertopic/
 │       ├── doc_embeddings_minilm.npy      # Cached sentence embeddings (ignored in Git)
 │       ├── figures/                       # Topic distribution, stacked sentiment & Ward dendrogram plots
@@ -117,9 +119,10 @@ The objective of this repository is to establish a reproducible, leakage-free NL
      - **Optuna-Tuned UniLSTM (Selected via Val F1 `0.9255`):** Macro F1 = `0.9279` | Accuracy = `93.11%` *(Threshold = `0.510`)*
      - **Key Takeaway:** `BiLSTM + Dual Pooling` (`0.9310` Macro F1) marginally outperforms `Tuned Linear SVM` (`0.9306` Macro F1) by `+0.0004`, whereas the larger Optuna-selected model (`0.9279`) overfits slightly on short reviews (`P95 = 38` tokens) trained without pretrained embeddings.
 
-7. **`07_model_comparison.ipynb` (Comparative Evaluation & Out-of-Sample Sentiment Generation):**
-   - Performs head-to-head benchmarking on the `6,981` Blind Test Set between **Tuned Linear SVM (`0.9306` Macro F1, `0.0209` ms/review) and Optuna-Tuned UniLSTM (`0.9279` Macro F1, `0.0358` ms/review)**, exporting `Result/comparison/model_comparison_summary.csv`.
+7. **`07_model_comparison.ipynb` (Comparative Evaluation, Error Analysis & Out-of-Sample Sentiment Generation):**
+   - Performs head-to-head benchmarking on the `6,981` Blind Test Set between **Tuned Linear SVM (`0.9306` Macro F1, `0.0238` ms/review)** and **Optuna-Tuned UniLSTM (`0.9279` Macro F1, `0.0388` ms/review)**, exporting `Result/comparison/model_comparison_summary.csv`.
    - Executes **McNemar's Test** ($\chi^2 = 1.3632$, $p = 0.2430 > 0.05$), confirming statistical parity and justifying Tuned Linear SVM for fast, deterministic corpus-wide inference (`Result/comparison/mcnemar_test_results.json`).
+   - Extracts McNemar disagreement quadrants (`366` both wrong, `115` SVM-only correct, `97` LSTM-only correct) with OOV/negation/contrast diagnostics (`error_analysis_all_disagreements.csv`) and a stratified `90`-review manual annotation sample (`error_analysis_sample_90.csv`).
    - Generates **100% out-of-sample sentiment predictions** across all `34,902` reviews (`5-Fold OOF` on `train_val_80` + blind test predictions on `blind_test_20`; overall OOF Macro F1 = `0.9285`, Accuracy = `93.18%`), saved to `Result/ulasan_ikd_oof_sentiment.csv`.
 
 8. **`08_bertopic_analysis.ipynb` (Neural Topic Modeling & Topic–Sentiment Association):**
